@@ -1,0 +1,164 @@
+/* ─── Overlay ─────────────────────────────────────────── */
+.resume-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: overlayIn 0.3s ease forwards;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Modal window ────────────────────────────────────── */
+.resume-modal-container {
+  width: min(900px, 92vw);
+  height: min(88vh, 980px);
+  background: #121015;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 30px 80px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(194, 164, 255, 0.06);
+  animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ─── Header bar ──────────────────────────────────────── */
+.resume-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #1a161e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.resume-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* macOS-style traffic-light dots */
+.resume-modal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  flex-shrink: 0;
+}
+.resume-modal-dot:nth-child(1) { background: #ff5f57; }
+.resume-modal-dot:nth-child(2) { background: #febc2e; }
+.resume-modal-dot:nth-child(3) { background: #28c840; }
+
+.resume-modal-title p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+}
+
+/* ─── Right-side action buttons ───────────────────────── */
+.resume-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume-download-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  background: var(--accentColor);
+  color: #0b080c;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.3px;
+}
+.resume-download-btn svg {
+  font-size: 16px;
+}
+.resume-download-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  color: #0b080c;
+}
+
+.resume-close-btn {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.resume-close-btn:hover {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+}
+
+/* ─── PDF iframe body ─────────────────────────────────── */
+.resume-modal-body {
+  flex: 1;
+  overflow: hidden;
+  background: #1c1820;
+  display: flex;
+  align-items: stretch;
+}
+
+.resume-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .resume-modal-container {
+    width: 96vw;
+    height: 92vh;
+    border-radius: 12px;
+  }
+  .resume-download-btn span {
+    display: none;
+  }
+  .resume-download-btn {
+    padding: 7px 10px;
+  }
+}
